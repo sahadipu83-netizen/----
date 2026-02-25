@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>অপ্রতিরোধ্য ২৪ | ইফতার ২০২৬</title>
+  <style>
+    body{font-family:'Segoe UI', Arial, sans-serif; background:#f4f7f6; margin:0; padding:10px}
+    .box{max-width:500px; margin:auto; background:#fff; padding:20px; border-radius:12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1)}
+    .header-image{width: 100%; height: auto; border-radius: 8px;}
+    .image-caption{text-align: center; color: #1a5276; font-size: 1.1em; font-weight: bold; margin: 15px 0;}
+    .step{display:none;} .active{display:block;}
+    label{display:block; margin-top:12px; font-weight: bold;}
+    input, select, button{width:100%; padding:12px; margin-top:8px; border-radius:8px; border:1px solid #ccc; box-sizing: border-box;}
+    button{background:#8e44ad; color:#fff; border:none; cursor: pointer; font-weight: bold; transition: 0.3s;}
+    button:hover{background:#7d3c98;}
+    
+    .payment-box{background:#fff9e6; padding:15px; border-radius:8px; border:1px dashed #f1c40f; margin-bottom: 10px; position: relative;}
+    .copy-btn {width: auto; padding: 5px 10px; font-size: 12px; background: #2c3e50; margin-top: 5px; display: inline-block;}
+    
+    .invoice-card {border: 2px solid #27ae60; padding: 20px; border-radius: 10px; background: #fff; margin-top: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);}
+    .invoice-header {text-align: center; border-bottom: 2px solid #27ae60; margin-bottom: 15px; padding-bottom: 10px;}
+    .invoice-details p {margin: 10px 0; border-bottom: 1px solid #eee; padding-bottom: 5px; font-size: 15px;}
+    .status-badge {background: #27ae60; color: white; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;}
+
+    .list-section{margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px;}
+    h3.list-title{text-align: center; color: #1a5276; margin-bottom: 15px;}
+    table{width: 100%; border-collapse: collapse; font-size: 13px;}
+    th, td{border: 1px solid #ddd; padding: 10px; text-align: left;}
+    th{background: #f8f9fa; color: #333;}
+    .loading-text {text-align: center; color: #7f8c8d; font-style: italic;}
+    .required-warning {color: #e74c3c; font-size: 13px; font-weight: bold; display: block; margin-top: 5px;}
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <img src="WhatsApp Image 2026-02-23 at 2.04.28 PM.jpeg" alt="Banner" class="header-image">
+    <p class="image-caption">ইফতার মাহফিল-২০২৬ এ রেজিস্ট্রেশন করুন</p>
+
+    <div id="registration-form">
+      <div id="step1" class="step active">
+        <label>নাম</label>
+        <input type="text" id="name" placeholder="আপনার পুরো নাম">
+        <label>মোবাইল নম্বর</label>
+        <input type="tel" id="mobile" placeholder="০১৭XXXXXXXX">
+        <label>রোল</label>
+        <input type="number" id="roll" placeholder="রোল নম্বর">
+        <label>বিভাগ</label>
+        <select id="dept">
+          <option>বিজ্ঞান</option><option>মানবিক</option><option>বাণিজ্য</option>
+        </select>
+        <button onclick="nextStep()" style="margin-top:20px">পরবর্তী ধাপ</button>
+      </div>
+
+      <div id="step2" class="step">
+        <div class="payment-box">
+          <p style="margin:0">পার্সোনাল নম্বর (বিকাশ এবং নগদ):</p>
+          <b id="paymentNum" style="font-size: 1.2em; color: #d35400;">01308311816</b><br>
+          <button class="copy-btn" onclick="copyNumber()">কপি করুন</button>
+          <p style="margin-top:10px">টাকার পরিমাণ: <b>৩০০/-</b></p>
+        </div>
+        <label>বিকাশ/নগদ TrxID দিন</label>
+        <span class="required-warning">অবশ্যই TrxID প্রদান করতে হবে।</span>
+        <input type="text" id="trxid" placeholder="যেমন: BK56X89Z">
+        <button id="submitBtn" onclick="submitAndShowInvoice()" style="background:#27ae60; margin-top:15px">রেজিস্ট্রেশন নিশ্চিত করুন</button>
+        <button onclick="prevStep()" style="background:#95a5a6; margin-top:10px">পিছনে যান</button>
+      </div>
+
+      <div id="success" class="step">
+        <div class="invoice-card" id="printableInvoice">
+          <div class="invoice-header">
+            <h2 style="margin:0; color:#1a5276;">অপ্রতিরোধ্য ২৪</h2>
+            <p style="margin:5px 0;">ইফতার মাহফিল ইনভয়েস</p>
+            <span class="status-badge">Payment Confirmed</span>
+          </div>
+          <div class="invoice-details">
+            <p><b>ক্রমিক আইডি:</b> <span id="invID" style="color:#d35400; font-weight:bold;"></span></p>
+            <p><b>নাম:</b> <span id="invName"></span></p>
+            <p><b>মোবাইল:</b> <span id="invMobile"></span></p>
+            <p><b>রোল:</b> <span id="invRoll"></span></p>
+            <p><b>TrxID:</b> <span id="invTrx" style="color:#27ae60; font-weight:bold;"></span></p>
+          </div>
+          <p style="font-size:10px; color:gray; text-align:center; margin-top:15px;">স্ক্রিনশট নিয়ে সংরক্ষণ করুন।</p>
+        </div>
+        <button onclick="window.print()" style="background:#34495e; margin-top:15px">ইনভয়েস প্রিন্ট/সেভ</button>
+        <button onclick="location.reload()" style="background:#8e44ad; margin-top:10px">নতুন রেজিস্ট্রেশন</button>
+      </div>
+    </div>
+
+    <div class="list-section">
+      <h3 class="list-title">যারা রেজিস্ট্রেশন করেছে-</h3>
+      <div id="loading" class="loading-text">তালিকা লোড হচ্ছে...</div>
+      <table id="listTable" style="display:none;">
+        <thead>
+          <tr>
+            <th>নাম</th>
+            <th>রোল</th>
+            <th>বিভাগ</th>
+            <th>TrxID</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbz-PzgOaeS1v9XzsCIhScpHKpD06rIeeR1kxhsNYgN8LNVwDy8DiRCtd9uB2yrQIQJBjQ/exec';
+  let totalMembers = 0;
+
+  window.onload = fetchList;
+
+  function copyNumber() {
+    const num = document.getElementById('paymentNum').innerText;
+    navigator.clipboard.writeText(num).then(() => { alert("নম্বর কপি হয়েছে!"); });
+  }
+
+  function nextStep() {
+    if(document.getElementById('name').value && document.getElementById('mobile').value) {
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step2').classList.add('active');
+    } else { alert("তথ্য দিন।"); }
+  }
+
+  function prevStep() {
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step1').classList.add('active');
+  }
+
+  function submitAndShowInvoice() {
+    const trx = document.getElementById('trxid').value.trim();
+    if(trx.length < 5) { alert("সঠিক TrxID দিন।"); return; }
+    
+    const name = document.getElementById('name').value;
+    const roll = document.getElementById('roll').value;
+    const mobile = document.getElementById('mobile').value;
+    const dept = document.getElementById('dept').value;
+
+    // ইনভয়েস নম্বর ১০০১ থেকে শুরু
+    const invoiceNo = 1001 + totalMembers;
+    document.getElementById('invID').innerText = "IFT-" + invoiceNo;
+    document.getElementById('invName').innerText = name;
+    document.getElementById('invMobile').innerText = mobile;
+    document.getElementById('invRoll').innerText = roll;
+    document.getElementById('invTrx').innerText = trx.toUpperCase();
+
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('success').classList.add('active');
+
+    fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({name, roll, mobile, dept, trx}) })
+    .then(() => { setTimeout(fetchList, 3000); });
+  }
+
+  function fetchList() {
+    fetch(scriptURL).then(res => res.json()).then(data => {
+      totalMembers = data.length; // মোট সদস্য সংখ্যা আপডেট
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = "";
+      if(data.length > 0) {
+        data.forEach(row => {
+          let tr = `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[3]}</td><td style="color:#27ae60; font-weight:bold">${row[4]}</td></tr>`;
+          tbody.innerHTML += tr;
+        });
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('listTable').style.display = 'table';
+      } else {
+        document.getElementById('loading').innerText = "এখনো কেউ রেজিস্ট্রেশন করেনি।";
+      }
+    });
+  }
+</script>
+</body>
+</html>
